@@ -253,11 +253,12 @@
   }
 
   function renderMarkdownLite(md) {
-    if (!md || !md.trim()) {
+    const clean = (md || '').trim();
+    if (!clean || /^automated build from main/i.test(clean)) {
       return `<p class="muted">${escapeHtml(I18N[currentLang].notesEmpty)}</p>`;
     }
 
-    const lines = md.replace(/\r\n/g, '\n').split('\n');
+    const lines = clean.replace(/\r\n/g, '\n').split('\n');
     const out = [];
     let inList = false;
 
