@@ -994,6 +994,20 @@ html[dir="rtl"] .toast.is-visible {
   .release-extras {
     grid-template-columns: 1fr;
   }
+
+  .qr-panel {
+    display: none;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .release-extras {
+    grid-template-columns: 1fr;
+  }
+
+  .qr-panel {
+    display: none;
+  }
 }
 
 @media (max-width: 720px) {
