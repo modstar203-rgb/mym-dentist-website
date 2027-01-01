@@ -10,7 +10,7 @@
   const SUPPORT_EMAIL = 'support@mym-company.com';
 
   const FALLBACK_URLS = {
-    windows: `https://github.com/${REPO}/releases/latest/download/MYM-DENTIST-Windows-x64.zip`,
+    windows: `https://github.com/${REPO}/releases/latest/download/MYM-DENTIST-Setup.exe`,
     android: `https://github.com/${REPO}/releases/latest/download/MYM-DENTIST-Android.apk`,
   };
 
