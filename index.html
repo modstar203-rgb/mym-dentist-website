@@ -14,6 +14,8 @@
   <meta property="og:image" content="https://mym-company.com/assets/mym_splash_logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0369A1" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none';" />
 
   <link rel="icon" type="image/png" href="assets/mym_logo_mark.png" />
   <link rel="apple-touch-icon" href="assets/mym_logo_mark.png" />
@@ -26,23 +28,7 @@
   <link rel="stylesheet" href="styles.css" />
 
   <!-- Prevent flash of wrong theme/language before CSS renders -->
-  <script>
-    (function () {
-      try {
-        var savedTheme = localStorage.getItem('mym_theme');
-        if (savedTheme === 'dark' || savedTheme === 'light') {
-          document.documentElement.setAttribute('data-theme', savedTheme);
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        }
-        var savedLang = localStorage.getItem('mym_lang');
-        if (savedLang === 'en') {
-          document.documentElement.lang = 'en';
-          document.documentElement.dir = 'ltr';
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <script src="theme-init.js"></script>
 </head>
 <body>
   <!-- Header -->
@@ -247,7 +233,7 @@
             <div class="qr-frame">
               <img
                 id="android-qr"
-                src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;margin=8&amp;data=https%3A%2F%2Fgithub.com%2Fmodstar203-rgb%2Fmym-dentist-updates%2Freleases%2Flatest%2Fdownload%2FMYM-DENTIST-Android.apk"
+                src="assets/android_apk_qr.png"
                 alt="QR code to download MYM DENTIST Android APK"
                 width="136"
                 height="136"

@@ -338,7 +338,6 @@
     const andSize = document.getElementById('and-size');
     const winShaBtn = document.getElementById('copy-win-sha');
     const andShaBtn = document.getElementById('copy-and-sha');
-    const qrImg = document.getElementById('android-qr');
 
     if (winAsset) {
       if (winBtn) winBtn.href = winAsset.browser_download_url || FALLBACK_URLS.windows;
@@ -353,9 +352,6 @@
       if (andSize) andSize.textContent = formatBytes(andAsset.size);
       const digest = extractDigest(andAsset);
       if (andShaBtn && digest) andShaBtn.setAttribute('data-sha', digest);
-      if (qrImg) {
-        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=8&data=${encodeURIComponent(apkUrl)}`;
-      }
     }
 
     // Archive of previous releases
