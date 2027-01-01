@@ -377,16 +377,22 @@ html[data-theme="dark"] .btn-primary {
 .visual-surface {
   width: 100%;
   max-width: 360px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: linear-gradient(155deg, #071e34 0%, #0b334c 58%, #0d4b5e 100%);
+  border: 1px solid rgba(125, 211, 252, 0.22);
   border-radius: var(--radius-lg);
-  padding: 28px;
-  box-shadow: var(--shadow-md);
+  padding: 32px 28px 26px;
+  box-shadow: 0 18px 42px rgba(7, 30, 52, 0.24);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   text-align: center;
+}
+
+html[data-theme="dark"] .visual-surface {
+  background: linear-gradient(155deg, #0b1c30 0%, #0c2a45 60%, #0b3f4c 100%);
+  border-color: rgba(125, 211, 252, 0.16);
+  box-shadow: var(--shadow-md);
 }
 
 .hero-logo-img {
@@ -395,6 +401,7 @@ html[data-theme="dark"] .btn-primary {
   aspect-ratio: 1 / 1;
   object-fit: contain;
   border-radius: var(--radius-md);
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.32));
 }
 
 .visual-caption {
@@ -407,11 +414,13 @@ html[data-theme="dark"] .btn-primary {
   font-weight: 800;
   font-size: 1.05rem;
   letter-spacing: 0.02em;
+  color: #f0f9ff;
 }
 
 .caption-sub {
   font-size: 0.86rem;
-  color: var(--text-muted);
+  color: rgba(203, 227, 242, 0.88);
+  font-weight: 500;
 }
 
 /* Sections */
