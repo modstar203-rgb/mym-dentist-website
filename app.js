@@ -62,9 +62,9 @@
       feat6Desc: 'تشفير كامل، رمز PIN، وأدوار للطاقم.',
       installTitle: 'التثبيت',
       installWinTitle: 'Windows',
-      installWin1: 'حمّل ملف <code>ZIP</code>.',
-      installWin2: 'فك الضغط في مجلد ثابت.',
-      installWin3: 'شغّل التطبيق وابدأ العمل.',
+      installWin1: 'حمّل ملف <code>Setup.exe</code>.',
+      installWin2: 'شغّل المثبّت واتّبع الخطوات.',
+      installWin3: 'افتح التطبيق وابدأ العمل.',
       installAndTitle: 'Android',
       installAnd1: 'حمّل ملف <code>APK</code> أو امسح رمز QR.',
       installAnd2: 'اسمح بالتثبيت من هذا المصدر عند الطلب.',
@@ -79,7 +79,7 @@
       langToggleLabel: 'EN',
       downloadCountSuffix: 'إصدار',
       publishedLabel: 'النشر',
-      dlWinShort: 'Windows ZIP',
+      dlWinShort: 'Windows Setup',
       dlAndShort: 'Android APK',
     },
     en: {
@@ -129,9 +129,9 @@
       feat6Desc: 'Encryption, PIN lock, and staff access.',
       installTitle: 'Quick Setup',
       installWinTitle: 'Windows',
-      installWin1: 'Download the <code>ZIP</code> file.',
-      installWin2: 'Extract to a permanent folder.',
-      installWin3: 'Run the app to start.',
+      installWin1: 'Download the <code>Setup.exe</code> file.',
+      installWin2: 'Run the installer and follow the steps.',
+      installWin3: 'Open the app to start.',
       installAndTitle: 'Android',
       installAnd1: 'Download the <code>APK</code> or scan QR.',
       installAnd2: 'Allow installs from this source.',
@@ -146,7 +146,7 @@
       langToggleLabel: 'عربي',
       downloadCountSuffix: 'releases',
       publishedLabel: 'Published',
-      dlWinShort: 'Windows ZIP',
+      dlWinShort: 'Windows Setup',
       dlAndShort: 'Android APK',
     },
   };
@@ -330,7 +330,9 @@
     if (latestDate) latestDate.textContent = `${dict.publishedLabel}: ${formatDate(latest.published_at)}`;
     if (notesBody) notesBody.innerHTML = renderMarkdownLite(latest.body);
 
-    const winAsset = findAsset(latest.assets, /windows.*\.zip$/i);
+    const winAsset =
+      findAsset(latest.assets, /setup\.exe$/i) ||
+      findAsset(latest.assets, /windows.*\.zip$/i);
     const andAsset = findAsset(latest.assets, /android.*\.apk$/i);
 
     const winBtn = document.getElementById('btn-download-win');
@@ -370,7 +372,9 @@
       } else {
         archiveList.innerHTML = older
           .map((rel) => {
-            const w = findAsset(rel.assets, /windows.*\.zip$/i);
+            const w =
+              findAsset(rel.assets, /setup\.exe$/i) ||
+              findAsset(rel.assets, /windows.*\.zip$/i);
             const a = findAsset(rel.assets, /android.*\.apk$/i);
             const links = [];
             if (w && w.browser_download_url) {
